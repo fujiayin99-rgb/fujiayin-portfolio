@@ -1,277 +1,461 @@
-const translations = {
-  zh: {
-    brandName: "傅嘉寅",
-    navWork: "WORK",
-    navServices: "SKILLS",
-    navAbout: "EXPERIENCE",
-    navContact: "CONTACT",
-    heroEyebrow: "Film Editor / Post Production / Shanghai",
-    heroTitle: "VIDEO EDITOR / 傅嘉寅",
-    heroText: "4 年视频剪辑经验，熟悉科普类长视频、人物访谈与电商广告信息流短视频制作。",
-    heroPrimary: "查看作品",
-    heroSecondary: "联系我",
-    statOneValue: "4年",
-    statOneLabel: "视频剪辑经验",
-    statTwoValue: "200条/月",
-    statTwoLabel: "短视频产出",
-    statThreeValue: "100%",
-    statThreeLabel: "按时交付率",
-    heroReelLabel: "SHOWREEL SLOT",
-    heroReelTitle: "Performance Ads / Science Programs",
-    introKicker: "个人优势",
-    introTitle: "长期深耕科普、访谈和广告短视频的剪辑执行者。",
-    introText: "曾负责《新闻课堂》节目全流程剪辑，也在电商行业剪辑广告信息流视频，具备素材采集、剪辑、调色、特效、输出和基础平面设计能力。",
-    playButton: "播放作品",
-    videoOneClient: "傅嘉寅 / 面试视频",
-    videoOneTag: "SHOWREEL / 1080P",
-    videoOneTitle: "视频剪辑面试作品集",
-    videoSourceButton: "查看高清原片 / 百度网盘",
-    servicesKicker: "专业技能",
-    serviceOneTitle: "剪辑软件",
-    serviceOneText: "熟练使用 Premiere Pro、After Effects、DaVinci Resolve 等剪辑与后期软件。",
-    serviceTwoTitle: "内容类型",
-    serviceTwoText: "擅长新闻类、科普类节目剪辑，熟悉短视频内容传播逻辑。",
-    serviceThreeTitle: "全流程制作",
-    serviceThreeText: "具备素材采集、剪辑、调色、特效、输出和基础平面设计能力。",
-    aboutKicker: "工作经历",
-    aboutTitle: "4 年剪辑经验，目标城市上海。",
-    timelineOneTitle: "新绎（上海）文化传播有限公司 · 视频制作",
-    timelineOneText: "负责三个品牌的短视频剪辑，按要求添加后期效果，每月产出约 200 条，并承担部分视频脚本产出。",
-    timelineTwoTitle: "上海育桂文化科技有限公司 · 视频剪辑",
-    timelineTwoText: "负责《新闻课堂》76-150 期全流程剪辑，平均每周完成 2 期 20 分钟节目，按时交付率 100%。",
-    contactKicker: "联系方式",
-    contactTitle: "可沟通视频剪辑、广告信息流与科普节目后期岗位。",
-    contactNote: "男，27 岁，4 年工作经验；期望城市：上海。",
-    footerText: "© 2026 傅嘉寅。视频剪辑作品集。",
-    footerBack: "回到顶部",
-    posterAltBrand: "傅嘉寅 FJ 视频剪辑个人标识",
-    missingVideo: "视频文件暂未放入对应目录，请先替换占位文件路径。"
-  },
-  en: {
-    brandName: "Fu Jiayin",
-    navWork: "Work",
-    navServices: "Services",
-    navAbout: "Experience",
-    navContact: "Contact",
-    heroEyebrow: "Video Editing / Science Programs / Performance Ads",
-    heroTitle: "VIDEO EDITOR / FU JIAYIN",
-    heroText: "Video editor with 4 years of experience across science long-form programs, interviews, and e-commerce performance ad shorts.",
-    heroPrimary: "View Work",
-    heroSecondary: "Contact Me",
-    statOneValue: "4 yrs",
-    statOneLabel: "Editing experience",
-    statTwoValue: "200/mo",
-    statTwoLabel: "Short-form output",
-    statThreeValue: "100%",
-    statThreeLabel: "On-time delivery",
-    heroReelLabel: "Target role",
-    heroReelTitle: "Video Editor / Shanghai",
-    introKicker: "Profile",
-    introTitle: "A hands-on editor focused on science programs, interviews, and performance ad shorts.",
-    introText: "Experienced in full-process editing for News Classroom and current e-commerce performance ad videos, with skills in footage collection, editing, color, effects, export, and basic graphic design.",
-    playButton: "Play Work",
-    videoOneClient: "Fu Jiayin / Interview Reel",
-    videoOneTag: "Showreel / 1080P",
-    videoOneTitle: "Video Editing Interview Showreel",
-    videoSourceButton: "View HD Original / Baidu Netdisk",
-    servicesKicker: "Skills",
-    serviceOneTitle: "Editing Software",
-    serviceOneText: "Proficient in Premiere Pro, After Effects, DaVinci Resolve, and other editing/post-production tools.",
-    serviceTwoTitle: "Content Types",
-    serviceTwoText: "Strong in news and science program editing, with a practical understanding of short-form distribution logic.",
-    serviceThreeTitle: "Full Production Flow",
-    serviceThreeText: "Able to handle footage collection, editing, color, effects, export, and basic graphic design tasks.",
-    aboutKicker: "Experience",
-    aboutTitle: "4 years of editing experience, targeting video editing roles in Shanghai.",
-    timelineOneTitle: "Xinyi (Shanghai) Culture Communication Co., Ltd. · Video Production",
-    timelineOneText: "Edits short videos for three brands, adds post-production effects as required, produces around 200 videos per month, and supports video script writing.",
-    timelineTwoTitle: "Shanghai Yugui Culture Technology Co., Ltd. · Video Editor",
-    timelineTwoText: "Handled full-process editing for News Classroom episodes 76-150, delivering two 20-minute episodes per week on average with a 100% on-time delivery rate.",
-    contactKicker: "Contact",
-    contactTitle: "Available for video editing, performance ad, and science program post-production roles.",
-    contactNote: "Male, 27, with 4 years of work experience. Target city: Shanghai.",
-    footerText: "© 2026 Fu Jiayin. Video editing portfolio.",
-    footerBack: "Back to top",
-    posterAltBrand: "Fu Jiayin FJ video editing personal logo",
-    missingVideo: "The video file is not in place yet. Replace the placeholder path before publishing."
-  }
+const english = {
+  pageTitle: "Fu Jiayin | Video Editing Portfolio",
+  skip: "Skip to content",
+  brandName: "Fu Jiayin",
+  navHome: "Home",
+  navWork: "Showreel",
+  navServices: "Skills",
+  navAbout: "Experience",
+  navContact: "Contact",
+  menu: "Navigation menu",
+  enterSite: "Enter site",
+  foldIntro: "I edit video and create motion graphics in Shanghai.",
+  foldWork: "Four years in science, interviews and e-commerce ads.",
+  heroPrimary: "Play reel",
+  heroSecondary: "Contact",
+  clips: "Reel highlights",
+  playButton: "Play showreel",
+  videoTitle: "Editing Showreel",
+  videoSourceButton: "View HD original on Baidu Netdisk",
+  servicesKicker: "Editing skills",
+  introText: "I’m an editor based in Shanghai. On News Classroom, I combined graphics, captions and field footage to explain complex ideas. For brand campaigns, I use stop motion and cut to the beat to showcase products.",
+  statOneLabel: "Experience",
+  statOneValue: "4 years",
+  statTwoLabel: "Clips / month",
+  statTwoValue: "≈ 200",
+  statThreeLabel: "On time",
+  serviceOneTitle: "Story editing",
+  serviceOneText: "I shape interviews and science programs into coherent stories and cut key moments into short videos for social platforms.",
+  serviceTwoTitle: "Post-production",
+  serviceTwoText: "I create titles, charts and motion graphics for broadcast, and handle product showcases, color grading and compositing for ads.",
+  serviceThreeTitle: "Editing tools",
+  serviceThreeText: "I use Premiere Pro, After Effects and DaVinci Resolve to manage the edit from organizing footage to final delivery.",
+  aboutKicker: "Work history",
+  datesOne: "Dec 2025 to present",
+  timelineOneTitle: "Xinyi (Shanghai) Culture Communication Co., Ltd.",
+  jobOne: "Video Producer",
+  timelineOneText: "I edit and add effects to around 200 short videos a month across three brands and contribute to scriptwriting.",
+  datesTwo: "Aug 2022 to Jan 2025",
+  timelineTwoTitle: "Shanghai Yugui Culture Technology Co., Ltd.",
+  jobTwo: "Video Editor",
+  timelineTwoText: "I edited episodes 76 to 150 of News Classroom from start to finish, averaging two 20-minute programs a week and meeting every delivery deadline.",
+  contactKicker: "Get in touch",
+  contactTitle: "I’m interested in video editing and post-production roles in Shanghai.",
+  footerText: "© 2026 Fu Jiayin",
+  footerBack: "Back to top"
 };
 
-const html = document.documentElement;
-const languageToggle = document.querySelector("[data-language-toggle]");
-const currentLanguageLabel = document.querySelector("[data-current-language]");
+const header = document.querySelector(".site-header");
+const nav = header.querySelector("nav");
+const menu = header.querySelector(".menu-toggle");
+const languageToggle = header.querySelector("[data-language-toggle]");
+const hero = document.querySelector(".hero");
+const foldLoop = document.querySelector("#fold-loop");
+const studio = document.querySelector("#studio-loop");
+const motionToggle = header.querySelector(".studio-toggle");
+const indexStrip = document.querySelector(".reel-index");
+const video = document.querySelector("[data-video-src]");
+const cover = document.querySelector("[data-video-play]");
+const statusLine = document.querySelector(".video-status");
+const shots = [...document.querySelectorAll(".shot")];
+const position = document.querySelector("#position");
+const slate = document.querySelector(".slate");
+const takeTitle = slate.querySelector(".take-title");
+const takeNo = slate.querySelector(".take-no");
+const monitor = slate.querySelector(".monitor");
+const previewSheet = monitor.querySelector(".frames");
+const wavePlay = document.querySelector(".wave-play");
+const filmstrip = document.querySelector(".filmstrip");
+const scrub = document.querySelector(".scrub-range");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const smallScreen = window.matchMedia("(max-width: 800px)");
+const fps = 30;
+const reelFrames = +scrub.max + 1;
+let isEnglish = false;
+let failed = false;
+let activeLoop = null;
+let motionEnabled = !reduceMotion.matches && !navigator.connection?.saveData;
 
-let activeLanguage = localStorage.getItem("portfolio-language") || "zh";
+// The HTML is the Chinese source of truth, including the no-script version.
+const labels = [...document.querySelectorAll("[data-i18n]")].map(node => ({
+  node, zh: node.textContent, en: english[node.dataset.i18n]
+}));
+const titles = shots.map(shot => shot.textContent.trim());
+let selectedIndex = 0;
 
-function applyLanguage(language) {
-  activeLanguage = language;
-  const dictionary = translations[language];
+previewSheet.addEventListener("error", () => { previewSheet.hidden = true; });
+previewSheet.addEventListener("load", () => { previewSheet.hidden = false; });
 
-  html.lang = language === "zh" ? "zh-CN" : "en";
-  document.title = language === "zh" ? "傅嘉寅 | 视频剪辑作品集" : "Fu Jiayin | Video Editing Portfolio";
-
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const key = node.dataset.i18n;
-    node.textContent = dictionary[key] || "";
-  });
-
-  document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
-    const key = node.dataset.i18nAlt;
-    node.alt = dictionary[key] || "";
-  });
-
-  currentLanguageLabel.textContent = language === "zh" ? "EN" : "中";
-  languageToggle.setAttribute("aria-label", language === "zh" ? "Switch to English" : "切换到中文");
-  localStorage.setItem("portfolio-language", language);
+function timecode(frame) {
+  const seconds = Math.floor(frame / fps);
+  return [Math.floor(seconds / 60), seconds % 60, frame % fps]
+    .map(value => String(value).padStart(2, "0")).join(":");
 }
+
+function showStatus() {
+  const message = isEnglish
+    ? "The video couldn’t load. Try again or open the HD original on Baidu Netdisk."
+    : "视频加载失败，请重试或通过下方百度网盘查看原片。";
+  statusLine.textContent = failed ? message : "";
+  if (failed) cover.setAttribute("aria-label", isEnglish ? "Retry playback" : "重新播放");
+  else cover.removeAttribute("aria-label");
+}
+
+function applyLanguage() {
+  document.documentElement.lang = isEnglish ? "en" : "zh-CN";
+  updateMotionButton();
+  labels.forEach(({ node, zh, en }) => {
+    node.textContent = isEnglish ? en || zh : zh;
+  });
+  nav.setAttribute("aria-label", isEnglish ? "Main navigation" : "主导航");
+  document.querySelector(".intro-grid img").alt = isEnglish ? "Fu Jiayin by the sea" : "傅嘉寅在海边";
+  languageToggle.querySelector("span").textContent = isEnglish ? "中" : "EN";
+  languageToggle.setAttribute("aria-label", isEnglish ? "切换到中文" : "Switch to English");
+  wavePlay.title = isEnglish ? "Play full reel" : "播放完整作品集";
+  wavePlay.setAttribute("aria-label", wavePlay.title);
+  scrub.setAttribute("aria-label", isEnglish ? "Showreel start time" : "作品播放起点");
+  shots.forEach((shot, i) => {
+    const name = isEnglish ? shot.dataset.en : titles[i];
+    const time = timecode(+shot.dataset.frame).slice(0, 5);
+    shot.querySelector(".sr-only").textContent = name;
+    shot.setAttribute("aria-label", isEnglish ? `Play ${name} at ${time}` : `从 ${time} 播放${name}`);
+  });
+  selectShot(selectedIndex);
+  showStatus();
+}
+
+try {
+  isEnglish = localStorage.getItem("portfolio-language") === "en";
+} catch {
+  // Storage can be unavailable in private browsing or local file previews.
+}
+applyLanguage();
 
 languageToggle.addEventListener("click", () => {
-  applyLanguage(activeLanguage === "zh" ? "en" : "zh");
+  isEnglish = !isEnglish;
+  applyLanguage();
+  try {
+    localStorage.setItem("portfolio-language", isEnglish ? "en" : "zh");
+  } catch {
+    // Keep the selected language for this page even when persistence is blocked.
+  }
 });
 
-document.querySelectorAll("[data-video-play]").forEach((button) => {
-  const shell = button.closest(".video-shell");
-  const video = shell.querySelector("video");
-  const status = shell.querySelector(".video-status");
+function setMenu(open) {
+  header.classList.toggle("menu-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  if (open) nav.querySelector("a[aria-current]").focus();
+}
 
-  button.addEventListener("click", async () => {
-    status.textContent = "";
+menu.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+document.addEventListener("click", event => {
+  if (!header.contains(event.target) || event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && header.classList.contains("menu-open")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+smallScreen.addEventListener("change", () => setMenu(false));
 
-    if (!video.querySelector("source")) {
-      const source = document.createElement("source");
-      source.src = video.dataset.videoSrc;
-      source.type = "video/mp4";
-      video.append(source);
-      video.load();
-    }
+function selectShot(index) {
+  const shot = shots[index];
+  shots[selectedIndex].removeAttribute("aria-current");
+  selectedIndex = index;
+  shot.setAttribute("aria-current", "true");
+  takeTitle.textContent = isEnglish ? shot.dataset.en : titles[index];
+  takeNo.textContent = `${String(index + 1).padStart(2, "0")} / ${shots.length}`;
+  slate.title = shot.getAttribute("aria-label");
+  slate.setAttribute("aria-label", slate.title);
 
-    button.classList.add("is-hidden");
+  // Keep the matching thumbnail behind the motion preview while its sheet loads.
+  monitor.style.setProperty("--frame", shot.style.getPropertyValue("--frame"));
+  monitor.dataset.frame = shot.dataset.frame;
+  const src = `assets/images/previews/${shot.dataset.frame}.webp`;
+  if (previewSheet.getAttribute("src") !== src) {
+    previewSheet.hidden = true;
+    previewSheet.loading = "eager";
+    previewSheet.src = src;
+  }
+  markTime(+shot.dataset.frame);
+}
 
-    try {
-      await video.play();
-    } catch {
-      status.textContent = translations[activeLanguage].missingVideo;
-    }
-  });
+function markTime(frame) {
+  indexStrip.style.setProperty("--played", Math.min(1, frame / reelFrames));
+  position.textContent = timecode(frame);
+  scrub.value = frame;
+  scrub.setAttribute("aria-valuetext", position.textContent);
+}
 
-  video.addEventListener("error", () => {
-    button.classList.remove("is-hidden");
-    status.textContent = video.dataset[activeLanguage === "zh" ? "missingMessageZh" : "missingMessageEn"];
-  });
+function playbackFailed() {
+  failed = true;
+  video.controls = false;
+  cover.hidden = false;
+  showStatus();
+}
+
+let playRequest = 0;
+async function startReel(frame = 0) {
+  const request = ++playRequest;
+  const retry = failed;
+  failed = false;
+  showStatus();
+  if (!video.src || retry) video.src = video.dataset.videoSrc;
+  cover.hidden = true;
+  video.controls = true;
+  video.focus({ preventScroll: true });
+  try {
+    video.currentTime = frame / fps;
+    await video.play();
+  } catch (error) {
+    if (request === playRequest && error.name !== "AbortError") playbackFailed();
+  }
+}
+
+function openReel(frame) {
+  endPreview();
+  // Land on the player before a short cut has time to finish.
+  if (location.hash !== "#work") history.pushState(null, "", "#work");
+  document.querySelector("#work").scrollIntoView({ behavior: "instant" });
+  startReel(frame);
+}
+
+slate.addEventListener("click", () => openReel(+shots[selectedIndex].dataset.frame));
+document.querySelectorAll("[data-start]").forEach(button => {
+  button.addEventListener("click", () => openReel(0));
+});
+cover.addEventListener("click", () => startReel());
+video.addEventListener("contextmenu", event => event.preventDefault());
+video.addEventListener("error", playbackFailed);
+video.addEventListener("timeupdate", () => {
+  if (!slate.classList.contains("is-preview") && !indexStrip.classList.contains("is-scrubbing")) {
+    markTime(Math.round(video.currentTime * fps));
+  }
+});
+video.addEventListener("ended", () => {
+  cover.hidden = false;
+  video.controls = false;
 });
 
-function setupVideoProtection() {
-  document.querySelectorAll("video").forEach((video) => {
-    video.controlsList?.add("nodownload");
-    video.controlsList?.add("noplaybackrate");
-    video.controlsList?.add("noremoteplayback");
-    video.disablePictureInPicture = true;
-    video.disableRemotePlayback = true;
-    video.addEventListener("contextmenu", (event) => event.preventDefault());
-  });
+// The opening film and the studio share a pause preference, not a playback clock.
+function updateMotionButton() {
+  motionToggle.hidden = !activeLoop || Boolean(activeLoop.error);
+  if (!activeLoop) return;
+  const playing = !activeLoop.paused;
+  const label = isEnglish
+    ? (playing ? "Pause background animation" : "Play background animation")
+    : (playing ? "暂停背景动画" : "播放背景动画");
+  motionToggle.classList.toggle("is-playing", playing);
+  motionToggle.setAttribute("aria-controls", activeLoop.id);
+  motionToggle.setAttribute("aria-label", label);
+  motionToggle.title = label;
 }
 
-function setupVideoCardReveal() {
-  const cards = document.querySelectorAll(".video-card");
+function syncMotion() {
+  const media = activeLoop;
+  if (!media || !motionEnabled || document.hidden || media.error) {
+    media?.pause();
+  } else if (media.paused) {
+    media.play().catch(() => {
+      // Autoplay may be blocked; keep the poster and the manual play action.
+      if (media === activeLoop) updateMotionButton();
+    });
+  }
+  updateMotionButton();
+}
 
-  if (!cards.length) return;
+for (const media of [foldLoop, studio]) {
+  media.addEventListener("playing", () => media.classList.add("has-frame"));
+  media.addEventListener("play", updateMotionButton);
+  media.addEventListener("pause", updateMotionButton);
+  media.addEventListener("error", () => {
+    media.classList.remove("has-frame");
+    updateMotionButton();
+  });
+}
+motionToggle.addEventListener("click", () => {
+  if (!activeLoop) return;
+  motionEnabled = activeLoop.paused;
+  syncMotion();
+});
+document.addEventListener("visibilitychange", syncMotion);
+reduceMotion.addEventListener("change", () => {
+  motionEnabled = !reduceMotion.matches && !navigator.connection?.saveData;
+  syncMotion();
+});
 
-  if (!("IntersectionObserver" in window)) {
-    cards.forEach((card) => card.classList.add("is-visible"));
-    return;
+function previewShot(index) {
+  if (index === selectedIndex && slate.classList.contains("is-preview")) return;
+  indexStrip.classList.remove("is-scrubbing");
+  selectShot(index);
+  slate.classList.add("is-preview");
+}
+
+function endPreview() {
+  slate.classList.remove("is-preview");
+  indexStrip.classList.remove("is-scrubbing");
+  markTime(+shots[selectedIndex].dataset.frame);
+}
+
+shots.forEach((shot, index) => {
+  shot.style.setProperty("--order", index);
+  shot.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch") previewShot(index);
+  });
+  shot.addEventListener("focus", () => previewShot(index));
+  shot.addEventListener("click", event => {
+    if (!swiped || event.detail === 0) openReel(+shot.dataset.frame);
+  });
+});
+filmstrip.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "touch") endPreview();
+});
+filmstrip.addEventListener("focusout", event => {
+  if (!filmstrip.contains(event.relatedTarget)) endPreview();
+});
+filmstrip.addEventListener("keydown", event => {
+  if (event.key === "Escape") endPreview();
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  const index = shots.indexOf(event.target);
+  shots[index + (event.key === "ArrowLeft" ? -1 : 1)]?.focus();
+});
+
+// A tap starts playback. A horizontal swipe previews shots without hijacking vertical scroll.
+let touch;
+let swiped = false;
+filmstrip.addEventListener("pointerdown", event => {
+  swiped = false;
+  if (!event.isPrimary || event.pointerType !== "touch") return;
+  const index = shots.indexOf(event.target.closest(".shot"));
+  if (index < 0) return;
+  touch = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  previewShot(index);
+});
+filmstrip.addEventListener("pointermove", event => {
+  if (touch?.id !== event.pointerId) return;
+  if (!swiped && Math.abs(event.clientX - touch.x) < 9) return;
+  swiped = true;
+  const shot = document.elementFromPoint(event.clientX, touch.y)?.closest(".shot");
+  if (shot) previewShot(shots.indexOf(shot));
+});
+filmstrip.addEventListener("pointerup", event => {
+  if (touch?.id !== event.pointerId) return;
+  touch = null;
+});
+filmstrip.addEventListener("pointercancel", () => {
+  touch = null;
+  endPreview();
+});
+document.addEventListener("pointerdown", event => {
+  if (slate.classList.contains("is-preview") && !filmstrip.contains(event.target)) endPreview();
+});
+window.addEventListener("blur", endPreview);
+window.addEventListener("resize", endPreview);
+reduceMotion.addEventListener("change", endPreview);
+
+// The waveform covers the full reel, including gaps between the ten featured cuts.
+function scrubTo(frame) {
+  slate.classList.remove("is-preview");
+  indexStrip.classList.add("is-scrubbing");
+  markTime(frame);
+}
+
+function frameUnderPointer(event) {
+  const rect = scrub.getBoundingClientRect();
+  const ratio = (event.clientX - rect.left) / rect.width;
+  return Math.min(reelFrames - 1, Math.max(0, Math.round(ratio * reelFrames)));
+}
+
+scrub.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse") scrubTo(frameUnderPointer(event));
+});
+scrub.addEventListener("input", () => scrubTo(scrub.valueAsNumber));
+scrub.addEventListener("click", event => {
+  openReel(event.detail ? frameUnderPointer(event) : scrub.valueAsNumber);
+});
+scrub.addEventListener("keydown", event => {
+  if (event.key === "Escape") endPreview();
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  openReel(scrub.valueAsNumber);
+});
+scrub.addEventListener("blur", endPreview);
+scrub.addEventListener("pointerleave", () => {
+  if (!scrub.matches(":focus-visible")) endPreview();
+});
+
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map(link => document.querySelector(link.hash));
+let current = 0;
+let ticking = false;
+
+function smoothStep(value) {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+}
+
+function updateScroll() {
+  ticking = false;
+  const { top, height, bottom } = hero.getBoundingClientRect();
+  const headerHeight = header.offsetHeight;
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const marker = window.scrollY + headerHeight + window.innerHeight * 0.22;
+  let next = 0;
+  sections.forEach((section, i) => {
+    if (atEnd || section.offsetTop <= marker) next = i;
+  });
+  // Several anchors can share the final scroll position on tall screens.
+  if (atEnd) {
+    const target = links.findIndex(link => link.hash === location.hash);
+    if (target > 0 && sections[target].offsetTop >= window.scrollY + header.offsetHeight - 2) next = target;
+  }
+  if (next !== current) {
+    links[current].removeAttribute("aria-current");
+    links[next].setAttribute("aria-current", "location");
+    current = next;
+  }
+  header.classList.toggle("on-cover", top > headerHeight);
+  header.classList.toggle("is-scrolled", window.scrollY > 18 && (top > 1 || top < -18));
+
+  const nextLoop = top > window.innerHeight / 2 ? foldLoop : bottom > headerHeight + 1 ? studio : null;
+  if (activeLoop !== nextLoop) {
+    activeLoop?.pause();
+    activeLoop = nextLoop;
+    syncMotion();
   }
 
-  document.documentElement.classList.add("scroll-effects-ready");
+  const veil = reduceMotion.matches ? 0 : smoothStep(top / (window.innerHeight * 0.4));
+  const eased = reduceMotion.matches ? 0 : smoothStep(-top / height);
+  hero.style.setProperty("--studio-veil", veil.toFixed(3));
+  hero.style.setProperty("--hero-image-opacity", (1 - eased * 0.85).toFixed(3));
+}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+function scheduleScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateScroll);
+}
 
-        entry.target.classList.add("is-visible");
-        const delay = Number.parseInt(entry.target.style.getPropertyValue("--reveal-delay"), 10) || 0;
+window.addEventListener("scroll", scheduleScroll, { passive: true });
+window.addEventListener("resize", scheduleScroll);
+window.addEventListener("hashchange", scheduleScroll);
+reduceMotion.addEventListener("change", scheduleScroll);
+languageToggle.addEventListener("click", scheduleScroll);
+updateScroll();
 
-        window.setTimeout(() => {
-          entry.target.style.setProperty("--reveal-delay", "0ms");
-        }, delay + 760);
-
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.24,
-      rootMargin: "0px 0px -8% 0px"
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
     }
-  );
-
-  cards.forEach((card, index) => {
-    card.style.setProperty("--reveal-delay", `${index * 90}ms`);
-    observer.observe(card);
-  });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".video-card, .intro-grid, .service-grid article, .timeline article, .contact")
+    .forEach(section => observer.observe(section));
 }
-
-function setupHeroPhotoFade() {
-  const photoBand = document.querySelector(".hero-photo-band");
-
-  if (!photoBand || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let ticking = false;
-
-  function updateFade() {
-    const rect = photoBand.getBoundingClientRect();
-    const fadeDistance = Math.max(220, window.innerHeight * 0.45);
-    const progress = Math.min(Math.max((window.innerHeight - rect.top) / fadeDistance, 0), 1);
-    const strength = 1 - progress * 0.72;
-
-    photoBand.style.setProperty("--photo-fade-strength", strength.toFixed(3));
-    ticking = false;
-  }
-
-  function requestUpdate() {
-    if (ticking) return;
-
-    ticking = true;
-    window.requestAnimationFrame(updateFade);
-  }
-
-  updateFade();
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-}
-
-function setupHeroCoverFade() {
-  const hero = document.querySelector(".hero");
-
-  if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let ticking = false;
-
-  function updateFade() {
-    const fadeDistance = Math.max(520, window.innerHeight * 0.82);
-    const progress = Math.min(Math.max(window.scrollY / fadeDistance, 0), 1);
-    const eased = progress * progress * (3 - 2 * progress);
-    const opacity = 1 - eased * 0.48;
-    const lift = -progress * 22;
-
-    hero.style.setProperty("--hero-content-opacity", opacity.toFixed(3));
-    hero.style.setProperty("--hero-content-y", `${lift.toFixed(1)}px`);
-    ticking = false;
-  }
-
-  function requestUpdate() {
-    if (ticking) return;
-
-    ticking = true;
-    window.requestAnimationFrame(updateFade);
-  }
-
-  updateFade();
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-}
-
-applyLanguage(activeLanguage);
-setupVideoProtection();
-setupVideoCardReveal();
-setupHeroPhotoFade();
-setupHeroCoverFade();

@@ -7,194 +7,280 @@
       name="description"
       content="傅嘉寅的视频剪辑求职与作品主页，展示广告信息流短视频、科普节目、人物访谈剪辑经验和联系方式。"
     />
-    <title>傅嘉寅 | 视频剪辑作品集</title>
+    <title data-i18n="pageTitle">傅嘉寅 | 视频剪辑作品集</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Back to top">
-        <span class="brand-mark">FJ</span>
-        <span data-i18n="brandName">傅嘉寅</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#work" data-i18n="navWork">WORK</a>
-        <a href="#services" data-i18n="navServices">SKILLS</a>
-        <a href="#about" data-i18n="navAbout">EXPERIENCE</a>
-        <a href="#contact" data-i18n="navContact">CONTACT</a>
-      </nav>
-
-      <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">
-        <span data-current-language>EN</span>
-      </button>
+    <a class="skip-link" href="#home" data-i18n="skip">跳到主要内容</a>
+    <header class="site-header on-cover">
+      <div class="header-inner">
+        <a class="brand" href="#cover">
+          <svg viewBox="318 956 456 440" width="32" height="31" fill="currentColor" aria-hidden="true">
+            <path d="M318 956h250v64H398v120h146v64H398v192h-80V956Z"/>
+            <path d="M690 956h84v292c0 88-54 144-144 144-54 0-101-20-136-58l48-50c23 27 50 40 82 40 43 0 66-27 66-78V956Z"/>
+          </svg>
+          <span class="sr-only" data-i18n="brandName">傅嘉寅</span>
+        </a>
+        <nav class="nav-links" id="navigation" aria-label="主导航">
+          <a href="#home" data-i18n="navHome" aria-current="location">首页</a>
+          <a href="#work" data-i18n="navWork">作品集</a>
+          <a href="#services" data-i18n="navServices">专业技能</a>
+          <a href="#about" data-i18n="navAbout">工作经历</a>
+          <a href="#contact" data-i18n="navContact">联系方式</a>
+        </nav>
+        <div class="header-actions">
+          <button class="studio-toggle" type="button" aria-label="播放封面动画" aria-controls="fold-loop" hidden>
+            <svg class="icon play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
+            <svg class="icon pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>
+          </button>
+          <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+            <span data-current-language>EN</span>
+          </button>
+          <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">
+            <svg class="icon open-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
+            <svg class="icon close-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            <span class="sr-only" data-i18n="menu">导航菜单</span>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero" id="home">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Film Editor / Post Production / Shanghai</p>
-          <h1 data-i18n="heroTitle">VIDEO EDITOR / 傅嘉寅</h1>
-          <p class="hero-text" data-i18n="heroText">
-            4 年视频剪辑经验，熟悉科普类长视频、人物访谈与电商广告信息流短视频制作。
+      <section class="fold" id="cover" aria-labelledby="fold-title">
+        <div class="fold-film" aria-hidden="true">
+          <img src="assets/images/light-fold.webp" width="1440" height="1080" alt="" fetchpriority="high" />
+          <video id="fold-loop" src="assets/videos/light-fold.mp4" width="1440" height="1080"
+            muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+        </div>
+        <div class="fold-copy">
+          <h1 class="fold-title" id="fold-title" lang="en">
+            <span class="fold-name">Fu Jiayin</span>
+            <span class="fold-role">video editor</span>
+          </h1>
+          <p class="fold-intro">
+            <span data-i18n="foldIntro">我是傅嘉寅，在上海做视频剪辑与后期包装。</span>
+            <span data-i18n="foldWork">4 年间，我剪过科普长片、人物访谈和电商广告。</span>
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#work" data-i18n="heroPrimary">查看作品</a>
-            <a class="button secondary" href="#contact" data-i18n="heroSecondary">联系我</a>
-          </div>
-          <dl class="hero-stats" aria-label="Portfolio highlights">
-            <div>
-              <dt data-i18n="statOneValue">4年</dt>
-              <dd data-i18n="statOneLabel">视频剪辑经验</dd>
-            </div>
-            <div>
-              <dt data-i18n="statTwoValue">200条/月</dt>
-              <dd data-i18n="statTwoLabel">短视频产出</dd>
-            </div>
-            <div>
-              <dt data-i18n="statThreeValue">100%</dt>
-              <dd data-i18n="statThreeLabel">按时交付率</dd>
-            </div>
-          </dl>
         </div>
-
-        <div class="hero-reel" aria-label="Portfolio highlights">
-          <div class="reel-frame">
-            <img
-              src="assets/logos/fj-logo-04.svg"
-              width="1200"
-              height="1500"
-              alt="傅嘉寅 FJ 视频剪辑个人标识"
-              data-i18n-alt="posterAltBrand"
-            />
+        <div class="fold-bar">
+          <button class="fold-play" type="button" data-start>
+            <span><svg class="icon play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>
+            <span data-i18n="heroPrimary">播放作品集</span>
+            <span class="fold-duration">00:47</span>
+          </button>
+          <a class="fold-down" href="#home">
+            <span data-i18n="enterSite">进入主页</span>
+            <svg class="icon" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <div class="fold-links">
+            <a href="#services" data-i18n="navServices">专业技能</a>
+            <a href="#about" data-i18n="navAbout">工作经历</a>
+            <a href="#contact"><span data-i18n="heroSecondary">联系我</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
           </div>
         </div>
       </section>
 
-      <section class="hero-photo-band" aria-label="Personal portrait">
-        <img
-          src="assets/images/profile-landscape.jpg"
-          width="1800"
-          height="1010"
-          loading="lazy"
-          alt="傅嘉寅海边个人照片"
-        />
-      </section>
-
-      <section class="section intro-grid" aria-label="Profile summary">
-        <div>
-          <p class="section-kicker" data-i18n="introKicker">个人优势</p>
-          <h2 data-i18n="introTitle">长期深耕科普、访谈和广告短视频的剪辑执行者。</h2>
+      <section class="hero" id="home" aria-labelledby="clips-heading">
+        <div class="hero-image" aria-hidden="true">
+          <img src="assets/images/studio-poster.webp" width="1536" height="864" alt="" loading="lazy" />
+          <video id="studio-loop" src="assets/videos/studio-loop.mp4" width="1536" height="864"
+            muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
         </div>
-        <p data-i18n="introText">
-          曾负责《新闻课堂》节目全流程剪辑，也在电商行业剪辑广告信息流视频，具备素材采集、剪辑、调色、特效、输出和基础平面设计能力。
-        </p>
-      </section>
-
-      <section class="section work-section" id="work">
-        <div class="video-grid">
-          <article class="video-card featured-video-card">
-            <div class="work-index">
-              <span>[ 01 ]</span>
-              <span data-i18n="videoOneClient">傅嘉寅 / 面试视频</span>
-            </div>
-            <div class="video-shell">
-              <video
-                controls
-                controlslist="nodownload noplaybackrate noremoteplayback"
-                disablepictureinpicture
-                disableremoteplayback
-                preload="none"
-                poster="assets/posters/interview-showreel.jpg"
-                width="1920"
-                height="1080"
-                data-video-src="assets/videos/interview-showreel.mp4"
-                data-missing-message-zh="请将视频文件放到 assets/videos/interview-showreel.mp4"
-                data-missing-message-en="Place your video at assets/videos/interview-showreel.mp4"
-              ></video>
-              <button class="play-cover" type="button" data-video-play>
-                <span class="play-icon" aria-hidden="true"></span>
-                <span data-i18n="playButton">播放作品</span>
+        <div class="reel-index">
+          <h2 aria-labelledby="clips-heading">
+            <button class="slate" type="button">
+              <span class="take">
+                <span class="take-meta">
+                  <span id="clips-heading" data-i18n="clips">作品选段</span>
+                  <span class="take-no">01 / 10</span>
+                </span>
+                <span class="take-title">新闻课堂</span>
+              </span>
+              <span class="monitor" aria-hidden="true">
+                <span class="shot-image"></span>
+                <img class="frames" draggable="false" src="assets/images/previews/126.webp" width="2880" height="480" alt="" loading="lazy" />
+                <span class="monitor-play"><svg class="icon play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>
+              </span>
+            </button>
+          </h2>
+          <div class="strip-heading">
+            <button class="wave-play" type="button" data-start title="播放完整作品集" aria-label="播放完整作品集">
+              <svg class="icon play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
+            </button>
+            <span class="waveform">
+              <input class="scrub-range" type="range" min="0" max="1411" value="0"
+                aria-label="作品播放起点" aria-keyshortcuts="Enter Space" />
+            </span>
+            <span class="timecode" aria-hidden="true"><span id="position">00:00:00</span><span class="total-time"> / 00:47:02</span></span>
+          </div>
+          <div class="filmstrip" role="group" aria-labelledby="clips-heading">
+            <div class="shots">
+              <button type="button" class="shot" data-frame="126" data-en="News Classroom" style="--frame: 0%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">新闻课堂</span>
               </button>
-              <p class="video-status" aria-live="polite"></p>
+              <button type="button" class="shot" data-frame="278" data-en="Short-form ad" style="--frame: 11.11111%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">情景广告</span>
+              </button>
+              <button type="button" class="shot" data-frame="386" data-en="Track sequence" style="--frame: 22.22222%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">运动剪辑</span>
+              </button>
+              <button type="button" class="shot" data-frame="427" data-en="Stop motion" style="--frame: 33.33333%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">定格动画</span>
+              </button>
+              <button type="button" class="shot" data-frame="489" data-en="Action cut" style="--frame: 44.44444%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">动作转场</span>
+              </button>
+              <button type="button" class="shot" data-frame="729" data-en="Race footage" style="--frame: 55.55556%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">赛车镜头</span>
+              </button>
+              <button type="button" class="shot" data-frame="829" data-en="News footage" style="--frame: 66.66667%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">新闻报道</span>
+              </button>
+              <button type="button" class="shot" data-frame="960" data-en="Narrative scene" style="--frame: 77.77778%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">剧情短片</span>
+              </button>
+              <button type="button" class="shot" data-frame="1222" data-en="Motion graphics" style="--frame: 88.88889%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">动效包装</span>
+              </button>
+              <button type="button" class="shot" data-frame="1281" data-en="Product shot" style="--frame: 100%">
+                <span class="shot-image" aria-hidden="true"></span>
+                <span class="sr-only">产品展示</span>
+              </button>
             </div>
-            <div class="video-card-body">
-              <p class="tag" data-i18n="videoOneTag">SHOWREEL / 1080P</p>
-              <h3 data-i18n="videoOneTitle">视频剪辑面试作品集</h3>
-              <a
-                class="button source-button"
-                href="https://pan.baidu.com/s/1C_gcLZfB6JSj48bl0cVIPA"
-                target="_blank"
-                rel="noopener"
-                aria-label="查看高清原片 / 百度网盘"
-              >
-                查看高清原片 / 百度网盘
-              </a>
-            </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section class="section services" id="services">
-        <div class="section-heading">
-          <p class="section-kicker" data-i18n="servicesKicker">专业技能</p>
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="video-card">
+          <div class="video-shell">
+            <video
+              controlslist="nodownload noplaybackrate noremoteplayback"
+              disablepictureinpicture
+              disableremoteplayback
+              preload="none"
+              playsinline
+              poster="assets/posters/interview-showreel.jpg"
+              width="1920"
+              height="1080"
+              data-video-src="assets/videos/interview-showreel.mp4"
+              aria-labelledby="work-title"
+            ></video>
+            <button class="play-cover" type="button" data-video-play>
+              <span class="play-icon"><svg class="icon play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>
+              <span class="sr-only" data-i18n="playButton">播放作品集</span>
+            </button>
+          </div>
+          <p class="video-status" role="status"></p>
+          <div class="video-card-body">
+            <div>
+              <p class="section-kicker">SHOWREEL &nbsp; / &nbsp; 1080P</p>
+              <h2 id="work-title" data-i18n="videoTitle">视频剪辑作品集</h2>
+            </div>
+            <a
+              class="button source-button"
+              href="https://pan.baidu.com/s/1C_gcLZfB6JSj48bl0cVIPA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="videoSourceButton">查看高清原片 / 百度网盘</span>
+              <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="services" aria-labelledby="skills-title">
+        <div class="intro-grid">
+          <img src="assets/images/profile-landscape.jpg" width="1800" height="1010" loading="lazy" alt="傅嘉寅在海边" />
+          <div>
+            <p class="section-kicker">01 &nbsp; / &nbsp; SKILLS</p>
+            <h2 id="skills-title" data-i18n="servicesKicker">专业技能</h2>
+            <p class="intro-text" data-i18n="introText">我在上海做视频剪辑。在《新闻课堂》里，我用图表、字幕和现场画面串起知识点。剪品牌短片时，我用定格动画和音乐卡点展示产品。</p>
+            <dl class="hero-stats">
+              <div>
+                <dt data-i18n="statOneLabel">剪辑经验</dt>
+                <dd data-i18n="statOneValue">4 年</dd>
+              </div>
+              <div>
+                <dt data-i18n="statTwoLabel">短视频月产量</dt>
+                <dd data-i18n="statTwoValue">约 200 条</dd>
+              </div>
+              <div>
+                <dt data-i18n="statThreeLabel">按时交付率</dt>
+                <dd>100%</dd>
+              </div>
+            </dl>
+          </div>
         </div>
         <div class="service-grid">
           <article>
-            <span class="service-number">01</span>
-            <h3 data-i18n="serviceOneTitle">剪辑软件</h3>
-            <p data-i18n="serviceOneText">熟练使用 Premiere Pro、After Effects、DaVinci Resolve 等剪辑与后期软件。</p>
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg>
+            <h3 data-i18n="serviceOneTitle">叙事剪辑</h3>
+            <p data-i18n="serviceOneText">梳理访谈和科普节目的叙事线，筛选关键片段，剪出适合社交平台的短视频。</p>
           </article>
           <article>
-            <span class="service-number">02</span>
-            <h3 data-i18n="serviceTwoTitle">内容类型</h3>
-            <p data-i18n="serviceTwoText">擅长新闻类、科普类节目剪辑，熟悉短视频内容传播逻辑。</p>
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
+            <h3 data-i18n="serviceTwoTitle">后期包装</h3>
+            <p data-i18n="serviceTwoText">为节目制作字幕、图表和动效，为品牌短片完成产品展示、调色与特效合成。</p>
           </article>
           <article>
-            <span class="service-number">03</span>
-            <h3 data-i18n="serviceThreeTitle">全流程制作</h3>
-            <p data-i18n="serviceThreeText">具备素材采集、剪辑、调色、特效、输出和基础平面设计能力。</p>
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg>
+            <h3 data-i18n="serviceThreeTitle">剪辑工具</h3>
+            <p data-i18n="serviceThreeText">熟练使用 Premiere Pro、After Effects 和 DaVinci Resolve，独立完成从素材整理到成片输出的全流程。</p>
           </article>
         </div>
       </section>
 
-      <section class="section about" id="about">
+      <section class="section about" id="about" aria-labelledby="experience-title">
         <div>
-          <p class="section-kicker" data-i18n="aboutKicker">工作经历</p>
-          <h2 data-i18n="aboutTitle">4 年剪辑经验，目标城市上海。</h2>
+          <p class="section-kicker">02 &nbsp; / &nbsp; EXPERIENCE</p>
+          <h2 id="experience-title" data-i18n="aboutKicker">工作经历</h2>
         </div>
         <div class="timeline">
           <article>
-            <span>2025.12 - 至今</span>
-            <h3 data-i18n="timelineOneTitle">新绎（上海）文化传播有限公司 · 视频制作</h3>
-            <p data-i18n="timelineOneText">负责三个品牌的短视频剪辑，按要求添加后期效果，每月产出约 200 条，并承担部分视频脚本产出。</p>
+            <p class="dates" data-i18n="datesOne">2025.12 至今</p>
+            <h3 data-i18n="timelineOneTitle">新绎（上海）文化传播有限公司</h3>
+            <p class="job" data-i18n="jobOne">视频制作</p>
+            <p data-i18n="timelineOneText">负责三个品牌的短视频剪辑与后期特效，每月完成约 200 条短视频，并参与撰写部分脚本。</p>
           </article>
           <article>
-            <span>2022.08 - 2025.01</span>
-            <h3 data-i18n="timelineTwoTitle">上海育桂文化科技有限公司 · 视频剪辑</h3>
-            <p data-i18n="timelineTwoText">负责《新闻课堂》76-150 期全流程剪辑，平均每周完成 2 期 20 分钟节目，按时交付率 100%。</p>
+            <p class="dates" data-i18n="datesTwo">2022.08 至 2025.01</p>
+            <h3 data-i18n="timelineTwoTitle">上海育桂文化科技有限公司</h3>
+            <p class="job" data-i18n="jobTwo">视频剪辑</p>
+            <p data-i18n="timelineTwoText">负责《新闻课堂》第 76 至 150 期的全流程剪辑，平均每周完成两期 20 分钟节目，按时交付率 100%。</p>
           </article>
         </div>
       </section>
 
-      <section class="section contact" id="contact">
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div>
-          <p class="section-kicker" data-i18n="contactKicker">联系方式</p>
-          <h2 data-i18n="contactTitle">可沟通视频剪辑、广告信息流与科普节目后期岗位。</h2>
+          <p class="section-kicker">03 &nbsp; / &nbsp; CONTACT</p>
+          <h2 id="contact-title" data-i18n="contactKicker">联系方式</h2>
+          <p data-i18n="contactTitle">期待在上海从事视频剪辑和后期制作。</p>
         </div>
         <div class="contact-panel">
-          <a href="tel:15216826177">15216826177</a>
-          <a href="mailto:2365402102@qq.com">2365402102@qq.com</a>
-          <p data-i18n="contactNote">男，27 岁，4 年工作经验；期望城市：上海。</p>
+          <a href="mailto:2365402102@qq.com"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>2365402102@qq.com<svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+          <a href="tel:15216826177"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>15216826177<svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span data-i18n="footerText">© 2026 傅嘉寅。视频剪辑作品集。</span>
-      <a href="#home" data-i18n="footerBack">回到顶部</a>
+      <span data-i18n="footerText">© 2026 傅嘉寅</span>
+      <a href="#cover"><span data-i18n="footerBack">回到顶部</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
     </footer>
-
-    <script src="main.js"></script>
+    <!-- Icons: Lucide. See assets/lucide-license.txt. -->
   </body>
 </html>
