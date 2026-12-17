@@ -53,6 +53,10 @@ const hero = document.querySelector(".hero");
 const foldLoop = document.querySelector("#fold-loop");
 const studio = document.querySelector("#studio-loop");
 const motionToggle = header.querySelector(".studio-toggle");
+const fold = document.querySelector("#cover");
+const foldFilm = document.querySelector(".fold-film");
+const tiltToggle = header.querySelector(".tilt-toggle");
+const orientationAPI = window.isSecureContext && navigator.maxTouchPoints > 0 && window.DeviceOrientationEvent;
 const indexStrip = document.querySelector(".reel-index");
 const video = document.querySelector("[data-video-src]");
 const cover = document.querySelector("[data-video-play]");
@@ -74,7 +78,12 @@ const reelFrames = +scrub.max + 1;
 let isEnglish = false;
 let failed = false;
 let activeLoop = null;
-let motionEnabled = !reduceMotion.matches && !navigator.connection?.saveData;
+let motionEnabled = !reduceMotion.matches;
+let saveData = Boolean(navigator.connection?.saveData);
+// Some browsers expose requestPermission even when readings are already allowed.
+let tiltState = "pending";
+let tiltOrigin = null;
+let mouseActive = false;
 
 // The HTML is the Chinese source of truth, including the no-script version.
 const labels = [...document.querySelectorAll("[data-i18n]")].map(node => ({
@@ -82,6 +91,20 @@ const labels = [...document.querySelectorAll("[data-i18n]")].map(node => ({
 }));
 const titles = shots.map(shot => shot.textContent.trim());
 let selectedIndex = 0;
+
+// Keep the first pose through startup stalls. Never wait on the video or the network.
+let lastPaint = 0;
+let steadyFrames = 0;
+function startTitleWave(time) {
+  steadyFrames = time - lastPaint < 50 ? steadyFrames + 1 : 0;
+  lastPaint = time;
+  if (steadyFrames >= 5 || time > 1200) {
+    fold.classList.add("wave-ready");
+  } else {
+    requestAnimationFrame(startTitleWave);
+  }
+}
+requestAnimationFrame(startTitleWave);
 
 previewSheet.addEventListener("error", () => { previewSheet.hidden = true; });
 previewSheet.addEventListener("load", () => { previewSheet.hidden = false; });
@@ -104,6 +127,7 @@ function showStatus() {
 function applyLanguage() {
   document.documentElement.lang = isEnglish ? "en" : "zh-CN";
   updateMotionButton();
+  syncParallax();
   labels.forEach(({ node, zh, en }) => {
     node.textContent = isEnglish ? en || zh : zh;
   });
@@ -241,11 +265,105 @@ video.addEventListener("ended", () => {
   video.controls = false;
 });
 
+// Both inputs use the same -1..1 range. CSS sets the depth of each layer.
+function moveLayers(x, y) {
+  fold.style.setProperty("--shift-x", x.toFixed(3));
+  fold.style.setProperty("--shift-y", y.toFixed(3));
+}
+
+function centerLayers() {
+  mouseActive = false;
+  fold.style.removeProperty("--shift-x");
+  fold.style.removeProperty("--shift-y");
+}
+
+function onMouseMove(event) {
+  if (event.pointerType !== "mouse") return;
+  mouseActive = true;
+  const rect = fold.getBoundingClientRect();
+  moveLayers(2 * (event.clientX - rect.left) / rect.width - 1,
+    2 * (event.clientY - rect.top) / rect.height - 1);
+}
+
+function tiltOffset(degrees) {
+  // Ignore hand tremor, then respond quickly without hitting a hard stop.
+  return Math.sign(degrees) * Math.tanh(Math.max(0, Math.abs(degrees) - 0.4) / 10);
+}
+
+// Treat the initial grip as neutral, including after rotating the screen.
+function onTilt({ beta, gamma }) {
+  if (mouseActive || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+  if (tiltState === "pending") {
+    tiltState = "on";
+    syncParallax();
+  }
+  const angle = screen.orientation?.angle ?? window.orientation ?? 0;
+  if (!tiltOrigin || tiltOrigin.angle !== angle) tiltOrigin = { beta, gamma, angle };
+  const radians = angle * Math.PI / 180;
+  const dx = gamma - tiltOrigin.gamma;
+  const dy = beta - tiltOrigin.beta;
+  moveLayers(tiltOffset(dx * Math.cos(radians) + dy * Math.sin(radians)),
+    tiltOffset(dy * Math.cos(radians) - dx * Math.sin(radians)));
+}
+
+function onMouseLeave(event) {
+  if (event.pointerType === "mouse") centerLayers();
+}
+
+function syncParallax() {
+  const active = activeLoop === foldLoop && motionEnabled && !reduceMotion.matches && !document.hidden;
+  fold.classList.toggle("is-interactive", active);
+  if (active) {
+    fold.addEventListener("pointermove", onMouseMove);
+    fold.addEventListener("pointerleave", onMouseLeave);
+    window.addEventListener("blur", centerLayers);
+  } else {
+    fold.removeEventListener("pointermove", onMouseMove);
+    fold.removeEventListener("pointerleave", onMouseLeave);
+    window.removeEventListener("blur", centerLayers);
+    centerLayers();
+  }
+  if (!tiltToggle) return;
+  const available = orientationAPI && active;
+  const tiltEnabled = tiltState === "on";
+  tiltToggle.hidden = !available || (tiltState === "pending" && !orientationAPI.requestPermission);
+  tiltToggle.setAttribute("aria-pressed", String(tiltEnabled));
+  tiltToggle.setAttribute("aria-label", isEnglish ? "Tilt effect" : "重力感应");
+  tiltToggle.title = isEnglish
+    ? (tiltEnabled ? "Disable tilt" : "Enable tilt")
+    : (tiltEnabled ? "关闭重力感应" : "开启重力感应");
+  if (available && tiltState !== "off" && tiltState !== "denied") {
+    window.addEventListener("deviceorientation", onTilt);
+  } else {
+    window.removeEventListener("deviceorientation", onTilt);
+    if (tiltOrigin && !mouseActive) centerLayers();
+    tiltOrigin = null;
+  }
+}
+
+tiltToggle?.addEventListener("click", async () => {
+  if ((tiltState === "pending" || tiltState === "denied") && orientationAPI.requestPermission) {
+    try {
+      const result = await orientationAPI.requestPermission();
+      tiltState = result === "granted" ? "on" : "denied";
+    } catch {
+      // Embedded browsers may expose the API but deny sensor access.
+      tiltState = "denied";
+    }
+  } else {
+    tiltState = tiltState === "on" ? "off" : "on";
+  }
+  syncParallax();
+});
+
 // The opening film and the studio share a pause preference, not a playback clock.
 function updateMotionButton() {
-  motionToggle.hidden = !activeLoop || Boolean(activeLoop.error);
+  const onCover = activeLoop === foldLoop;
+  const drift = onCover && motionEnabled && !document.hidden && !foldLoop.classList.contains("has-frame");
+  foldFilm.classList.toggle("is-drifting", drift);
+  motionToggle.hidden = !activeLoop || (!onCover && Boolean(activeLoop.error));
   if (!activeLoop) return;
-  const playing = !activeLoop.paused;
+  const playing = onCover ? motionEnabled : !activeLoop.paused;
   const label = isEnglish
     ? (playing ? "Pause background animation" : "Play background animation")
     : (playing ? "暂停背景动画" : "播放背景动画");
@@ -257,21 +375,35 @@ function updateMotionButton() {
 
 function syncMotion() {
   const media = activeLoop;
-  if (!media || !motionEnabled || document.hidden || media.error) {
+  const runVideo = motionEnabled && !document.hidden && !saveData;
+  foldLoop.autoplay = media === foldLoop && runVideo;
+  if (!media || !runVideo || media.error) {
     media?.pause();
   } else if (media.paused) {
+    // Assign the source only when playback is wanted, so data saver uses the still.
+    if (media === foldLoop && !media.src) media.src = media.dataset.src;
     media.play().catch(() => {
-      // Autoplay may be blocked; keep the poster and the manual play action.
-      if (media === activeLoop) updateMotionButton();
+      if (media !== activeLoop || !media.paused || !motionEnabled) return;
+      media.classList.remove("has-frame");
+      updateMotionButton();
     });
   }
+  syncParallax();
   updateMotionButton();
 }
 
 for (const media of [foldLoop, studio]) {
-  media.addEventListener("playing", () => media.classList.add("has-frame"));
+  media.muted = true;
+  media.playsInline = true;
+  media.addEventListener("playing", () => {
+    media.classList.add("has-frame");
+    updateMotionButton();
+  });
   media.addEventListener("play", updateMotionButton);
-  media.addEventListener("pause", updateMotionButton);
+  media.addEventListener("pause", () => {
+    if (media === activeLoop && motionEnabled && !document.hidden) media.classList.remove("has-frame");
+    updateMotionButton();
+  });
   media.addEventListener("error", () => {
     media.classList.remove("has-frame");
     updateMotionButton();
@@ -279,12 +411,13 @@ for (const media of [foldLoop, studio]) {
 }
 motionToggle.addEventListener("click", () => {
   if (!activeLoop) return;
-  motionEnabled = activeLoop.paused;
+  motionEnabled = activeLoop === foldLoop ? !motionEnabled : activeLoop.paused;
+  if (motionEnabled) saveData = false;
   syncMotion();
 });
 document.addEventListener("visibilitychange", syncMotion);
 reduceMotion.addEventListener("change", () => {
-  motionEnabled = !reduceMotion.matches && !navigator.connection?.saveData;
+  motionEnabled = !reduceMotion.matches;
   syncMotion();
 });
 
