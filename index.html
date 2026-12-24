@@ -30,10 +30,10 @@
           <a href="#contact" data-i18n="navContact">联系方式</a>
         </nav>
         <div class="header-actions">
-          <button class="tilt-toggle" type="button" aria-label="重力感应" aria-pressed="false" aria-controls="cover" hidden>
+          <button class="tilt-toggle" type="button" aria-label="重力感应" aria-pressed="false" aria-controls="main" hidden>
             <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg>
           </button>
-          <button class="studio-toggle" type="button" aria-label="播放封面动画" aria-controls="fold-loop" hidden>
+          <button class="studio-toggle" type="button" aria-label="开启页面动效" aria-controls="main" hidden>
             <svg class="icon play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
             <svg class="icon pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>
           </button>
@@ -58,6 +58,9 @@
             autoplay muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
         </div>
         <div class="fold-copy">
+          <div class="hologram" aria-hidden="true">
+            <canvas width="600" height="600"></canvas>
+          </div>
           <h1 class="fold-title" id="fold-title" lang="en" aria-label="Fu Jiayin Video Editor">
             <span class="fold-name" aria-hidden="true">
               <span style="--i: 0">F</span><span style="--i: 1">u</span>
@@ -93,9 +96,12 @@
 
       <section class="hero" id="home" aria-labelledby="clips-heading">
         <div class="hero-image" aria-hidden="true">
-          <img src="assets/images/studio-poster.webp" width="1536" height="864" alt="" loading="lazy" />
-          <video id="studio-loop" src="assets/videos/studio-loop.mp4" width="1536" height="864"
-            muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+          <img src="assets/images/studio-poster.webp" width="2560" height="1440" alt="" loading="lazy" />
+          <video id="studio-loop" width="2560" height="1440"
+            muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback>
+            <source src="assets/videos/studio-mobile.mp4" type="video/mp4" media="(max-width: 800px)" />
+            <source src="assets/videos/studio-loop.mp4" type="video/mp4" />
+          </video>
         </div>
         <div class="reel-index">
           <h2 aria-labelledby="clips-heading">
@@ -119,6 +125,7 @@
               <svg class="icon play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
             </button>
             <span class="waveform">
+              <span class="playhead" aria-hidden="true"></span>
               <input class="scrub-range" type="range" min="0" max="1411" value="0"
                 aria-label="作品播放起点" aria-keyshortcuts="Enter Space" />
             </span>
@@ -212,7 +219,9 @@
 
       <section class="section services" id="services" aria-labelledby="skills-title">
         <div class="intro-grid">
-          <img src="assets/images/profile-landscape.jpg" width="1800" height="1010" loading="lazy" alt="傅嘉寅在海边" />
+          <div class="profile-frame">
+            <img src="assets/images/profile-landscape.jpg" width="1800" height="1010" loading="lazy" alt="傅嘉寅在海边" />
+          </div>
           <div>
             <p class="section-kicker">01 &nbsp; / &nbsp; SKILLS</p>
             <h2 id="skills-title" data-i18n="servicesKicker">专业技能</h2>

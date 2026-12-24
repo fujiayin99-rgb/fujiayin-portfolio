@@ -54,7 +54,10 @@ const foldLoop = document.querySelector("#fold-loop");
 const studio = document.querySelector("#studio-loop");
 const motionToggle = header.querySelector(".studio-toggle");
 const fold = document.querySelector("#cover");
+const hologram = fold.querySelector(".hologram");
 const foldFilm = document.querySelector(".fold-film");
+const motionSections = document.querySelectorAll("main > section");
+const visibleSections = new Set();
 const tiltToggle = header.querySelector(".tilt-toggle");
 const orientationAPI = window.isSecureContext && navigator.maxTouchPoints > 0 && window.DeviceOrientationEvent;
 const indexStrip = document.querySelector(".reel-index");
@@ -75,14 +78,17 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const smallScreen = window.matchMedia("(max-width: 800px)");
 const fps = 30;
 const reelFrames = +scrub.max + 1;
+indexStrip.style.setProperty("--second", `${100 * fps / reelFrames}%`);
 let isEnglish = false;
 let failed = false;
 let activeLoop = null;
+let projectionLoaded = false;
 let motionEnabled = !reduceMotion.matches;
 let saveData = Boolean(navigator.connection?.saveData);
 // Some browsers expose requestPermission even when readings are already allowed.
 let tiltState = "pending";
 let tiltOrigin = null;
+let lastTilt = null;
 let mouseActive = false;
 
 // The HTML is the Chinese source of truth, including the no-script version.
@@ -265,23 +271,40 @@ video.addEventListener("ended", () => {
   video.controls = false;
 });
 
-// Both inputs use the same -1..1 range. CSS sets the depth of each layer.
-function moveLayers(x, y) {
-  fold.style.setProperty("--shift-x", x.toFixed(3));
-  fold.style.setProperty("--shift-y", y.toFixed(3));
+// Give small movements more travel but keep the same limits at either edge.
+function detailShift(value) {
+  return 3 * value / (1 + 2 * Math.abs(value));
+}
+
+function moveLayers(section, x, y) {
+  if (section !== fold) {
+    x = detailShift(x);
+    y = detailShift(y);
+    section.style.setProperty("--response", Math.min(1, 2 * Math.hypot(x, y)).toFixed(2));
+  }
+  section.style.setProperty("--shift-x", x.toFixed(3));
+  section.style.setProperty("--shift-y", y.toFixed(3));
+}
+
+function resetLayers(section) {
+  section.style.removeProperty("--shift-x");
+  section.style.removeProperty("--shift-y");
+  section.style.removeProperty("--response");
 }
 
 function centerLayers() {
   mouseActive = false;
-  fold.style.removeProperty("--shift-x");
-  fold.style.removeProperty("--shift-y");
+  lastTilt = null;
+  motionSections.forEach(resetLayers);
 }
 
 function onMouseMove(event) {
   if (event.pointerType !== "mouse") return;
+  if (lastTilt) centerLayers();
   mouseActive = true;
-  const rect = fold.getBoundingClientRect();
-  moveLayers(2 * (event.clientX - rect.left) / rect.width - 1,
+  const section = event.currentTarget;
+  const rect = section.getBoundingClientRect();
+  moveLayers(section, 2 * (event.clientX - rect.left) / rect.width - 1,
     2 * (event.clientY - rect.top) / rect.height - 1);
 }
 
@@ -302,24 +325,59 @@ function onTilt({ beta, gamma }) {
   const radians = angle * Math.PI / 180;
   const dx = gamma - tiltOrigin.gamma;
   const dy = beta - tiltOrigin.beta;
-  moveLayers(tiltOffset(dx * Math.cos(radians) + dy * Math.sin(radians)),
-    tiltOffset(dy * Math.cos(radians) - dx * Math.sin(radians)));
+  lastTilt = {
+    x: tiltOffset(dx * Math.cos(radians) + dy * Math.sin(radians)),
+    y: tiltOffset(dy * Math.cos(radians) - dx * Math.sin(radians))
+  };
+  visibleSections.forEach(section => moveLayers(section, lastTilt.x, lastTilt.y));
 }
 
 function onMouseLeave(event) {
   if (event.pointerType === "mouse") centerLayers();
 }
 
+function startPortrait() {
+  const canvas = hologram.querySelector("canvas");
+  // Some embedded browsers block WebGL. Load the offline rotation only in that case.
+  function useFrames() {
+    const sheet = new Image();
+    sheet.onload = () => {
+      hologram.style.backgroundImage = "url(" + sheet.src + ")";
+      hologram.classList.add("is-sprite");
+    };
+    sheet.src = "assets/images/portrait-turn.webp";
+  }
+
+  if (!canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" })) {
+    useFrames();
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = "assets/hologram.js";
+  script.onerror = useFrames;
+  document.head.append(script);
+}
+
 function syncParallax() {
-  const active = activeLoop === foldLoop && motionEnabled && !reduceMotion.matches && !document.hidden;
-  fold.classList.toggle("is-interactive", active);
+  const active = motionEnabled && !reduceMotion.matches && !document.hidden;
+  fold.classList.toggle("is-interactive", active && activeLoop === foldLoop);
+  hero.classList.toggle("is-interactive", active && activeLoop === studio);
+  if (activeLoop === foldLoop && active && !saveData && !projectionLoaded) {
+    projectionLoaded = true;
+    startPortrait();
+  }
+  hologram.dispatchEvent(new Event("motionchange"));
   if (active) {
-    fold.addEventListener("pointermove", onMouseMove);
-    fold.addEventListener("pointerleave", onMouseLeave);
+    motionSections.forEach(section => {
+      section.addEventListener("pointermove", onMouseMove);
+      section.addEventListener("pointerleave", onMouseLeave);
+    });
     window.addEventListener("blur", centerLayers);
   } else {
-    fold.removeEventListener("pointermove", onMouseMove);
-    fold.removeEventListener("pointerleave", onMouseLeave);
+    motionSections.forEach(section => {
+      section.removeEventListener("pointermove", onMouseMove);
+      section.removeEventListener("pointerleave", onMouseLeave);
+    });
     window.removeEventListener("blur", centerLayers);
     centerLayers();
   }
@@ -356,19 +414,17 @@ tiltToggle?.addEventListener("click", async () => {
   syncParallax();
 });
 
-// The opening film and the studio share a pause preference, not a playback clock.
+
+// Pause page motion independently of the visitor's showreel playback.
 function updateMotionButton() {
   const onCover = activeLoop === foldLoop;
   const drift = onCover && motionEnabled && !document.hidden && !foldLoop.classList.contains("has-frame");
   foldFilm.classList.toggle("is-drifting", drift);
-  motionToggle.hidden = !activeLoop || (!onCover && Boolean(activeLoop.error));
-  if (!activeLoop) return;
-  const playing = onCover ? motionEnabled : !activeLoop.paused;
+  motionToggle.hidden = reduceMotion.matches && !activeLoop;
   const label = isEnglish
-    ? (playing ? "Pause background animation" : "Play background animation")
-    : (playing ? "暂停背景动画" : "播放背景动画");
-  motionToggle.classList.toggle("is-playing", playing);
-  motionToggle.setAttribute("aria-controls", activeLoop.id);
+    ? (motionEnabled ? "Pause page motion" : "Enable page motion")
+    : (motionEnabled ? "暂停页面动效" : "开启页面动效");
+  motionToggle.classList.toggle("is-playing", motionEnabled);
   motionToggle.setAttribute("aria-label", label);
   motionToggle.title = label;
 }
@@ -410,9 +466,8 @@ for (const media of [foldLoop, studio]) {
   });
 }
 motionToggle.addEventListener("click", () => {
-  if (!activeLoop) return;
-  motionEnabled = activeLoop === foldLoop ? !motionEnabled : activeLoop.paused;
-  if (motionEnabled) saveData = false;
+  motionEnabled = !motionEnabled;
+  if (motionEnabled && activeLoop) saveData = false;
   syncMotion();
 });
 document.addEventListener("visibilitychange", syncMotion);
@@ -582,6 +637,20 @@ languageToggle.addEventListener("click", scheduleScroll);
 updateScroll();
 
 if ("IntersectionObserver" in window) {
+  // A stationary phone may not report another reading when a new section scrolls in.
+  const visibility = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) {
+        visibleSections.add(target);
+        if (lastTilt) moveLayers(target, lastTilt.x, lastTilt.y);
+      } else {
+        visibleSections.delete(target);
+        resetLayers(target);
+      }
+    }
+  });
+  motionSections.forEach(section => visibility.observe(section));
+
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -591,4 +660,6 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.1 });
   document.querySelectorAll(".video-card, .intro-grid, .service-grid article, .timeline article, .contact")
     .forEach(section => observer.observe(section));
+} else {
+  motionSections.forEach(section => visibleSections.add(section));
 }
